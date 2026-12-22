@@ -1,0 +1,16 @@
+build/
+*.elf
+*.smdh
+*.3dsx
+*.cia
+__pycache__/
+# Claves y datos personales: nunca se suben
+config.json
+datos.json*
+pendiente*.json*
+pines.json*
+ajustes.json*
+registro.txt
+historial_consola.csv
+reporte_semana_*
+*.db
