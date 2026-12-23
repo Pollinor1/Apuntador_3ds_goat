@@ -161,6 +161,9 @@ Efectos y música **sintetizados por código** en Python, sin muestras de tercer
 
 ## <img src="docs/img/disco2.png" width="28" align="top" alt=""> Instalar y compilar
 
+> [!TIP]
+> **Incluye la hoja lista para usar:** [Plantilla_Apuntador.xlsx](plantilla/Plantilla_Apuntador.xlsx). Súbela a tu Google Drive, conviértela en hoja de Google y rellena tu plan. Pasos en **[INSTALAR.md](docs/INSTALAR.md)**.
+
 **Instalar:** con custom firmware y [FBI](https://github.com/Steveice10/FBI), copia el `.cia` a la SD e instálalo. Pasos en **[INSTALAR.md](docs/INSTALAR.md)**.
 
 **Compilar:** con [devkitPro](https://devkitpro.org/wiki/Getting_Started) y [makerom](https://github.com/3DSGuy/Project_CTR/releases):
@@ -187,6 +190,8 @@ Detalles en **[COMPILAR.md](docs/COMPILAR.md)**.
 | `source/inicio.c`, `diario.c`, `progreso.c` | Resto de pantallas |
 | `source/comun.c`, `ui.c` | Navegación, animaciones y botones |
 | `source/ui_3ds.c`, `sonido.c` | Capa de la consola |
+| `apps_script/Code.gs` | Puente con Google Sheets |
+| `plantilla/` | Hoja de ejemplo para Google Sheets |
 | `pc/` | Simulador y pruebas en el PC |
 
 `pc/probar.sh` compila los datos y la red con AddressSanitizer y los prueba contra el `Code.gs` real, con hojas simuladas.

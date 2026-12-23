@@ -24,7 +24,7 @@ int main(int c, char **v) {
     assert(!datos_cargar());
     sube(); assert(sinc.fase == SC_BIEN && n_plan > 30 && n_sesiones == 5);
     printf("plan %d, series %d, dias %d, semanas %d\n", n_plan, n_series, n_dias, n_semanas);
-    Serie x[8]; assert(ultima_vez("Press inclinado (multipower)", hoy_pc, x, 8) == 2 && x[0].kg == 60 && x[1].reps == 11);
+    Serie x[8]; assert(ultima_vez("Press inclinado (multipower)", hoy_pc, x, 8) == 2 && x[0].kg == 50 && x[1].reps == 12);
     assert(sesion_sugerida(hoy_pc) == 1);
     // apuntar: primero una serie, luego dos; una sola entrada en la cola
     Serie y[2] = {{.kg = 62.5f, .reps = 9, .rir = 1}, {.kg = 52.5f, .reps = 10, .rir = -1}};
