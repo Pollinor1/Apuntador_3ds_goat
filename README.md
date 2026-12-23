@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/portada.webp" width="100%" alt="Apuntador 3DS: tus entrenos en una consola de bolsillo, con las dos pantallas">
+  <img src="docs/img/portada.webp" width="100%" alt="Apuntador 3DS: registro de entrenos en C para Nintendo 3DS">
 </p>
 
 <p align="center">
@@ -10,41 +10,67 @@
 </p>
 
 <p align="center">
-  <a href="docs/INSTALAR.md"><b>Instalar y usar</b></a> ·
+  <a href="docs/INSTALAR.md"><b>Instalar y usar</b></a> &nbsp;&nbsp;│&nbsp;&nbsp;
   <a href="docs/COMPILAR.md"><b>Compilar</b></a>
 </p>
 
-Una libreta de entrenos con aire de juego. Se instala en el menú HOME, funciona sin WiFi y usa lo mejor de la consola: arriba ves la barra, abajo tocas los números.
+**Aplicación homebrew en C para Nintendo 3DS que registra entrenos y los sincroniza con Google Sheets.** Se instala como título en el menú HOME, funciona sin conexión y guarda todo en la tarjeta SD.
 
-### Los discos se cargan solos
+| | |
+|:--|:--|
+| **Gráficos** | citro2d / citro3d, dibujo vectorial en las dos pantallas |
+| **Red** | libcurl + mbedTLS, TLS 1.2 |
+| **Audio** | NDSP, o CSND si falta el firmware del DSP |
+| **Formato** | `.cia` (menú HOME) y `.3dsx` (Homebrew Launcher) |
 
-<img src="docs/img/serie.png" align="right" width="35%" alt="Pantalla de una serie, con la barra cargada arriba y los números abajo">
+<br>
 
-Cambias el peso y los discos entran en la barra, cada uno con su golpe. Debajo pone cuáles van en cada lado, para no hacer cuentas entre series.
+<img src="docs/img/barra.png" width="100%" alt="">
 
-Peso, repeticiones y RIR se eligen con el dedo o con la cruceta. Pulsas **HECHA** y queda guardado en la tarjeta SD.
+## <img src="docs/img/disco20.png" width="28" align="top" alt=""> Registro de series
 
-Siempre tienes a la vista tu última marca, y te avisa si has hecho **récord**.
+<img src="docs/img/serie.png" align="right" width="36%" alt="Pantalla de una serie, con la barra cargada arriba y los números abajo">
 
-En las máquinas de placas y con mancuernas el dibujo cambia, y el sonido también.
+La pantalla de arriba muestra **la carga**. La de abajo, **los controles**.
+
+- **Desglose por lado** con discos de 20, 10, 5, 2,5 y 1,25 kg.
+- **Dibujo según el ejercicio:** barra, mancuerna, placas o Prime.
+- **Récord** cuando sube el 1RM estimado: `kg × (1 + reps / 30)`.
+
+| Control | Acción |
+|:--|:--|
+| <kbd>▲</kbd> <kbd>▼</kbd> | Elegir peso, reps o RIR |
+| <kbd>◀</kbd> <kbd>▶</kbd> | Cambiar el valor |
+| <kbd>A</kbd> | Guardar la serie |
+| <kbd>L</kbd> <kbd>R</kbd> | Serie anterior o siguiente |
 
 <br clear="all">
 
-### Entiende las máquinas Prime
+<br>
 
-<img src="docs/img/pines.png" align="left" width="35%" alt="Reparto de discos entre los tres pines de una máquina Prime">
+<img src="docs/img/barra.png" width="100%" alt="">
 
-Tienen tres pines, y según dónde pongas el peso aprieta más al inicio, en medio o al final del recorrido.
+## <img src="docs/img/disco10.png" width="28" align="top" alt=""> Máquinas Prime
 
-La app reparte los discos sola. La primera serie carga más el centro, y las siguientes van pasando peso al inicio del recorrido.
+<img src="docs/img/pines.png" align="right" width="36%" alt="Reparto de discos entre los tres pines de una máquina Prime">
 
-¿Prefieres otra cosa? **Arrastra los discos de un pin a otro** con el lápiz. Recuerda tu reparto para la próxima vez.
+Máquinas de discos con **tres pines**. Cada uno cambia dónde aprieta más el ejercicio:
 
-El peso que ves es siempre el de cada brazo.
+| Pin | Aprieta | S1 | S2 | S3 |
+|:--|:--|:-:|:-:|:-:|
+| **1** · centro | En medio | 75 % | 50 % | 25 % |
+| **2** · abajo | Al final | — | — | — |
+| **3** · arriba | Al inicio | 25 % | 50 % | 75 % |
+
+El reparto es automático, en pasos de 2,5 kg. También se pueden **arrastrar los discos** entre pines, y se recuerda por ejercicio y serie.
 
 <br clear="all">
 
-### Del primer ejercicio al resumen
+<br>
+
+<img src="docs/img/barra.png" width="100%" alt="">
+
+## <img src="docs/img/disco5.png" width="28" align="top" alt=""> Sesión completa
 
 <p align="center">
   <img src="docs/img/mapa.png" width="23%" alt="Mapa de la sesión">
@@ -53,38 +79,119 @@ El peso que ves es siempre el de cada brazo.
   <img src="docs/img/final.png" width="23%" alt="Resumen final">
 </p>
 
-<p align="center"><em>Mapa, descanso, récord y resumen</em></p>
+<p align="center"><b>Mapa</b> &nbsp;│&nbsp; <b>Descanso</b> &nbsp;│&nbsp; <b>Récord</b> &nbsp;│&nbsp; <b>Resumen</b></p>
 
-### Más que entrenos
+<br>
 
-<img src="docs/img/diario.png" align="right" width="35%" alt="Diario con los datos de la mañana, el entreno y la noche">
+<img src="docs/img/barra.png" width="100%" alt="">
 
-**Diario a pocos.** El peso al levantarte, los pasos por la noche. Cada dato se guarda en cuanto lo pones.
+## <img src="docs/img/disco2.png" width="28" align="top" alt=""> Diario y métricas
 
-**Revisión semanal.** Calcula las medias y prepara el texto para tu entrenador.
+<img src="docs/img/diario.png" align="right" width="36%" alt="Diario con los datos de la mañana, el entreno y la noche">
 
-**Progreso.** Una gráfica por ejercicio: 1RM estimado, mejor peso y volumen.
+**Diario**<br>
+12 campos en tres bloques. Cada dato se guarda por separado, y al subir **solo se envían los campos cambiados**.
 
-**Música y sonidos propios**, sintetizados desde cero. Con SELECT quitas la música.
+**Revisión semanal**<br>
+Medias de peso, pasos, agua y sensaciones, con la diferencia respecto a la semana anterior.
+
+**Progreso**<br>
+Gráfica por ejercicio de 1RM, peso máximo o volumen, con las últimas 24 sesiones.
+
+**Reporte**<br>
+Genera un `.txt` en la SD para el entrenador.
 
 <br clear="all">
 
-### Cómo viajan los datos
+<br>
+
+<img src="docs/img/barra.png" width="100%" alt="">
+
+## <img src="docs/img/disco20.png" width="28" align="top" alt=""> Sincronización
 
 <p align="center">
   <img src="docs/img/flujo.png" width="100%" alt="La consola se comunica con Apps Script, y este con Google Sheets">
 </p>
 
-Solo hace falta WiFi para sincronizar. Si se corta a medias no se pierde ni se duplica nada: lo que falte se sube la próxima vez.
+- **TLS propio:** no usa el cifrado del sistema, que es antiguo. Lleva sus certificados raíz en `romfs` y valida el servidor.
+- **En otro hilo:** la interfaz sigue respondiendo y se puede cancelar.
+- **Por lotes de 4** y con confirmación por elemento. Repetir una subida **no duplica filas**.
+- **Mismo protocolo** que el [Apuntador de Raspberry](https://github.com/Pollinor1/Apuntador_goat): `ping`, `push` y `pull` en JSON.
 
-### Ponlo en tu consola
+> [!TIP]
+> La fecha de la consola tiene que estar bien. Si no, los certificados se rechazan y los entrenos se guardan en otro día.
 
-1. Necesitas una 3DS con custom firmware y [FBI](https://github.com/Steveice10/FBI).
-2. [Instala el `.cia`](docs/INSTALAR.md) y copia tu `config.json` a la tarjeta SD.
-3. Ábrelo desde el menú HOME y pulsa **SINCRONIZAR**.
+<br>
+
+<img src="docs/img/barra.png" width="100%" alt="">
+
+## <img src="docs/img/disco10.png" width="28" align="top" alt=""> Almacenamiento
+
+En `sdmc:/3ds/apuntador/`:
+
+| Archivo | Contenido |
+|:--|:--|
+| `config.json` | URL y clave |
+| `datos.json` | Última descarga: plan, historial y diario |
+| `pendiente.json` | Cola de cambios sin subir |
+| `pines.json`, `ajustes.json` | Reparto de discos y ajustes |
+| `historial_consola.csv` | Cada serie guardada. **Nunca se borra** |
+| `registro.txt` | Detalle de la última sincronización |
+
+Cada JSON se escribe primero en `.tmp` y conserva una copia `.bak`. Si uno se corrompe, se recupera el anterior.
+
+<br>
+
+<img src="docs/img/barra.png" width="100%" alt="">
+
+## <img src="docs/img/disco5.png" width="28" align="top" alt=""> Audio
+
+Efectos y música **sintetizados por código** en Python, sin muestras de terceros:
+
+| | Formato | Generador |
+|:--|:--|:--|
+| **Efectos** | PCM16 mono, 32 kHz | `herramientas/sonidos.py` |
+| **Música** | PCM16 mono, 22,05 kHz, en bucle | `herramientas/musica.py` |
+
+<kbd>SELECT</kbd> quita la música en cualquier pantalla.
+
+<br>
+
+<img src="docs/img/barra.png" width="100%" alt="">
+
+## <img src="docs/img/disco2.png" width="28" align="top" alt=""> Instalar y compilar
+
+**Instalar:** con custom firmware y [FBI](https://github.com/Steveice10/FBI), copia el `.cia` a la SD e instálalo. Pasos en **[INSTALAR.md](docs/INSTALAR.md)**.
+
+**Compilar:** con [devkitPro](https://devkitpro.org/wiki/Getting_Started) y [makerom](https://github.com/3DSGuy/Project_CTR/releases):
+
+```bash
+pacman -S 3ds-dev 3ds-curl 3ds-mbedtls 3ds-zlib
+make                                  # .3dsx
+make cia MAKEROM=/ruta/a/makerom      # .cia
+```
+
+Detalles en **[COMPILAR.md](docs/COMPILAR.md)**.
 
 > [!IMPORTANT]
-> `config.json` lleva tu clave. Está en `.gitignore`: no lo subas nunca.
+> `config.json` lleva tu clave. Está en `.gitignore`: **no lo subas nunca**.
+
+<details>
+<summary><b>Estructura del código y pruebas</b></summary>
+
+| Ruta | Contenido |
+|:--|:--|
+| `source/datos.c` | Plan, historial, diario y cola |
+| `source/sinc.c`, `hoja.c`, `red.c` | Sincronización, protocolo y HTTPS |
+| `source/entreno.c` | Mapa, serie, pines, descanso, récord y resumen |
+| `source/inicio.c`, `diario.c`, `progreso.c` | Resto de pantallas |
+| `source/comun.c`, `ui.c` | Navegación, animaciones y botones |
+| `source/ui_3ds.c`, `sonido.c` | Capa de la consola |
+| `pc/` | Simulador y pruebas en el PC |
+
+`pc/probar.sh` compila los datos y la red con AddressSanitizer y los prueba contra el `Code.gs` real, con hojas simuladas.
+
+</details>
 
 <details>
 <summary><b>Créditos</b></summary>
@@ -92,12 +199,12 @@ Solo hace falta WiFi para sincronizar. Si se corta a medias no se pierde ni se d
 - `source/cJSON.c`: Dave Gamble y colaboradores (MIT).
 - `romfs/cacert.pem`: certificados raíz públicos de Google Trust Services y GlobalSign.
 - Letra: Barlow (SIL Open Font), convertida al formato de la consola.
-- Proyecto de aficionado, sin relación con Nintendo.
+- Proyecto de aficionado, sin relación con Nintendo ni con Prime Fitness.
 
 </details>
 
 ---
 
-Es la versión de bolsillo del [Apuntador](https://github.com/Pollinor1/Apuntador_goat), hecho con una Raspberry Pi. Capturas con datos inventados.
+Las capturas llevan datos inventados.
 
-Licencia [PolyForm Noncommercial 1.0.0](LICENSE.md): puedes usarlo, modificarlo y compartirlo sin fines comerciales si mantienes el aviso de autor. Las piezas de terceros conservan su propia licencia.
+**Licencia:** [PolyForm Noncommercial 1.0.0](LICENSE.md). Puedes usarlo, modificarlo y compartirlo sin fines comerciales si mantienes el aviso de autor. Las piezas de terceros conservan su propia licencia.
